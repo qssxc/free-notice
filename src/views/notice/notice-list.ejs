@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('../partials/nav', { title: title, user: user }) %>
+    <div class="container">
+        <h1>자유 게시판</h1>
+        <a href="/notice/write" >글쓰기</a>
+        
+        <div >
+            <input type="text" placeholder="제목 검색...">
+            <button>검색</button>
+        </div>
+
+        <ul >
+            <% if(posts && posts.length > 0) { %>
+                <li >
+                    <span >번호</span>
+                    <span >제목</span>
+                    <span >작성자</span>
+                    <span >조회수</span>
+                    <span >작성일</span>
+                </li>
+                
+                <% posts.forEach(function(post, index) { %>
+                        <li >
+                        <% 
+                           const limit = 10; // 서버 라우터에서 설정한 limit 값 (보통 10)
+                           const rowNumber = (currentPage - 1) * limit + index + 1;
+                        %>
+                        <span ><%= rowNumber %></span> <span >
+                            <a href="/notice/<%= post.id %>">
+                                <%= post.title %>
+                                <% if (post.comment_count && post.comment_count > 0) { %>
+                                    [<%= post.comment_count %>]
+                                <% } %>
+                            </a>
+                        </span>
+                        <span ><%= post.author %></span>
+                        <span ><%= post.views %></span>
+                        <span ><%= new Date(post.created_at).toLocaleString('ko-KR') %></span>
+                        </li>
+                <% }); %>
+
+                <div >
+                    <% for(let i = 1; i <= totalPages; i++) { %>
+                        <a href="/notice?page=<%= i %>" >
+                            <%= i%>
+                        </a>
+                    <% } %>
+                </div>
+
+            <% } else { %>
+                <p >게시물이 없습니다.</p>
+            <% } %>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post.title %> - 게시물 상세</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('../partials/nav', { title: title, user: user }) %>
+    <div class="container">
+        <div >
+            <h1><%= post.title %></h1>
+            <div >
+                <span>**작성자:** <%= post.author %></span>
+                <span>**작성일:** <%= new Date(post.created_at).toLocaleString('ko-KR') %></span>
+                <span>**조회수:** <%= post.views %></span>
+            </div>
+        </div>
+
+        <hr>
+
+        <div >
+            <p><%= post.content %></p>
+        </div>
+
+        <hr>
+
+        <div >
+            <a href="/board/edit/<%= post.id %>" >수정</a>
+            <form action="/board/delete/<%= post.id %>?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit" onclick="return confirm('정말 이 게시물을 삭제하시겠습니까?');">삭제</button>
+            </form>
+            <a href="/board" >목록으로</a>
+        </div>
+
+        <hr>
+        </div>
+    </div>
+</body>
+</html>

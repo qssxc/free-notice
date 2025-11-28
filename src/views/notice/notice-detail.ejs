@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post.title %> - 게시물 상세</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+<body>
+    <%- include('../partials/nav', { title: post.title, user: user }) %>
+    <div class="container post-detail-container">
+        
+        <div class="post-header">
+            <span class="post-type post-type-<%= post.type %>">
+                [<%= post.type === 'notice' ? '공지' : '자유' %>]
+            </span>
+            <h1><%= post.title %></h1>
+            <div class="post-meta">
+                <span>작성자: <%= post.author %></span>
+                <span>작성일: <%= new Date(post.created_at).toLocaleString('ko-KR') %></span>
+                <span>조회수: <%= post.views %></span>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="post-content">
+            <p><%= post.content.replace(/\n/g, '<br>') %></p> 
+        </div>
+
+        <hr>
+
+        <div class="post-actions">
+            <% 
+                const isAuthor = user && (user.id === post.user_id);
+            %>
+
+            <% if (isAuthor) { %>
+                <a href="/notice/edit/<%= post.id %>" class="btn btn-primary">수정</a>
+                <form action="/notice/delete/<%= post.id %>" method="POST" style="display:inline;" onsubmit="return confirm('정말 이 게시물을 삭제하시겠습니까?');">
+                    <input type="hidden" name="_method" value="DELETE"> 
+                    <button type="submit" class="btn btn-danger">삭제</button>
+                </form>
+            <% } %>
+            
+            <a href="/notice" class="btn btn-secondary">목록으로</a> 
+        </div>
+
+        <hr>
+
+        </div>
+</body>
+</html>
